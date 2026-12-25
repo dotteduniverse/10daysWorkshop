@@ -1,32 +1,22 @@
-# Day 1 Notes
+## Interview Q1 — "Design an internal assistant over 50,000 policy documents"
 
-## Why RAG, not fine-tuning
-- RAG grounds answers in current, access-controlled enterprise data without retraining.
-- Fine-tuning changes model behavior/style; it is poor at injecting frequently changing facts.
-- RAG gives citations and auditability; fine-tuning does not.
-- RAG cost scales with retrieval, not with retraining compute.
-- Use fine-tuning for format/tone/domain jargon; use RAG for knowledge and freshness.
+**Spoken script (60 seconds):**
 
-## The 5 layers of an enterprise LLM platform
-1. Data — ingestion, chunking, metadata, permissions, lineage
-2. Knowledge — embeddings, vector store, hybrid retrieval, reranking
-3. Model — selection, hosting, fine-tuning, guardrails
-4. Orchestration — prompts, agents, tool calls, state, evaluation
-5. Experience — API, UI, observability, feedback loops, cost controls
+"Before designing, I'd clarify four things: who the users are and their access levels, what the freshness SLA is for document updates, the latency target, and whether the data is regulated.
 
-## What I built today
-- `POST /ask` returning answer + citations over 10 docs
-- Groq `openai/gpt-oss-20b` for generation; hashing-trick embeddings (no external embedding API)
-- Citations carry `source`, `chunk_id`, and retrieval `score`
+For ingestion: I'd connect to the document sources — SharePoint, Confluence, file shares — parse PDFs, tables, and slides with format-aware parsers, chunk with metadata attached — source, section, and the document's ACL — then embed into a vector store alongside a keyword index for hybrid retrieval.
 
-## What I would change for production
-- Real embedding model (text-embedding-3-small or local MiniLM), not hashing
-- Hybrid retrieval + reranking (Day 2)
-- Evaluation harness (Day 3)
-- Observability and cost logging (Day 4)
+At query time: hybrid search to get candidates, a reranker to improve precision, then a permission filter applied before the LLM ever sees a chunk — so access control is enforced at retrieval, not in the prompt. Top-k chunks with scores go to generation.
 
-## Environment lesson (interview story)
-- Python 3.15 + ChromaDB + Pydantic v2 caused 5 hours of dependency conflict.
-- Architect takeaway: for a Day-1 prototype, choose the stack with the fewest moving parts.
-  Frameworks belong after the concept is proven. I isolated retrieval logic with a
-  dependency-free hashing embedder to prove the pipeline end-to-end.
+Generation uses a grounded prompt that requires citations and says 'I don't know' when context is insufficient, with input and output guardrails.
+
+The platform layer is an API gateway with auth, observability on latency, tokens and cost, an evaluation harness using RAGAS, and a feedback loop.
+
+The key trade-offs are freshness versus cost, reranking latency versus precision, and on-prem versus cloud for data residency. I'd measure faithfulness, context recall, p95 latency, and cost per request."
+
+**Notes — what a strong answer must hit:**
+- Permission filtering happens **at retrieval time**, before generation — not by asking the model to ignore documents.
+- Hybrid (vector + keyword) matters because pure vector search misses exact identifiers, codes, and rare terms.
+- Citations come from retrieved metadata, not from the model's claims.
+- Abstention ("I don't know") is a designed behavior, not a failure.
+- Evaluation is a platform capability, not an afterthought.
