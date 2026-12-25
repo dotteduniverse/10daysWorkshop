@@ -1,0 +1,70 @@
+# Day 2 — Production RAG: Retrieval Quality
+
+## Hypothesis (write this before coding)
+> Replacing hashing embeddings with `BAAI/bge-small-en-v1.5` and adding
+> BM25 + RRF fusion + cross-encoder reranking will improve top-5 precision
+> on exact-identifier queries (SKU, error codes, policy clause numbers).
+> Measure: top-5 precision and p95 latency for vector-only vs hybrid vs
+> hybrid+rerank on the same 10 queries.
+
+## When pure vector search fails
+1. **Exact identifiers** — SKU-4821-A, error code E-1042, clause number 4.2.1.
+   Vectors encode meaning, not exact strings. BM25 catches these.
+2. **Rare terms and proper nouns** — names, product codes, abbreviations that
+   the embedding model saw rarely or never during training.
+3. **Negation and constraints** — "policies *except* those from 2023" —
+   vector similarity blurs the exception; keyword + metadata filters do not.
+4. **Version and date filtering** — an older guide can be semantically
+   identical to the latest one. Metadata filters narrow the candidate set
+   before similarity ranking begins [citation:10].
+
+## Chunking strategies by document type
+| Document type | Strategy | Why |
+| :--- | :--- | :--- |
+| **Plain text / policies** | Recursive splitter, 800 tokens, 120 overlap | Preserves sentence boundaries; overlap protects split thoughts |
+| **PDFs with tables** | Parse tables separately; chunk table rows with header repeated | A table split across chunks loses column context |
+| **Slides** | One chunk per slide; attach slide title as metadata | Slides are already atomic units |
+| **Long technical docs** | Section-aware splitting; chunk by heading hierarchy | Retrieval should return a coherent section, not a mid-sentence fragment |
+
+## Permission filtering at query time
+Enforce ACL **at retrieval**, before the LLM sees any chunk:
+1. Attach `acl` metadata (user groups, classification) to every chunk at ingestion.
+2. At query time, apply a **metadata filter** to restrict candidates to chunks
+   the requesting user is allowed to see.
+3. Only the filtered top-k goes into the prompt.
+This is not a prompt instruction — it is a pre-generation filter [citation:10].
+If the user is not allowed to see a chunk, the model never receives it.
+
+## Day 2 build sequence (hard timeboxes)
+| Time | Task | Commit gate |
+| :--- | :--- | :--- |
+| 08:00–08:15 | `python -c "import rank_bm25, sentence_transformers; print('Day2 deps OK')"` | — |
+| 08:15–09:00 | Swap hashing embedder → `BAAI/bge-small-en-v1.5`. Run 5 queries. Record source+chunk_id+score. | **Commit #1 by 09:00** |
+| 09:00–10:00 | Add BM25 index + RRF fusion (`retrieval.py`). Same 5 queries. | **Commit #2 by 10:00** |
+| 10:00–11:00 | Add cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`). Same 5 queries. Record latency delta. | **Commit #3 by 11:00** |
+| 11:00–12:00 | Comparison table: vector-only vs hybrid vs hybrid+rerank — top-5 precision + latency → this file. | Commit |
+| 12:00–13:00 | Break | — |
+| 13:00–14:00 | Depth: pure-vector failures, chunking by type, permission filtering → this file. | Commit |
+| 14:00–15:00 | Interview Q: "Answers are fluent but wrong — diagnose retrieval vs generation." Script in `Day2/interviewQA.md`. | Commit |
+
+## Interview Q (Day 2)
+**"Answers are fluent but sometimes wrong. How do you diagnose retrieval vs
+generation failure?"**
+
+**Diagnostic order:**
+1. **Inspect the retrieved chunks** — did the correct chunk appear in top-k?
+   If no → retrieval failure (embedding, chunking, hybrid search, reranking).
+2. **If the correct chunk was retrieved but the answer is wrong** →
+   generation failure (prompt, context length, model, guardrails).
+3. **Check citations** — does the answer cite a chunk that does not support
+   the claim? That is a faithfulness failure, measured by RAGAS on Day 3.
+4. **Check metadata filters** — was the right document excluded by an ACL or
+   version filter before similarity ranking? [citation:10]
+
+**Strong answer covers:** ingestion, embeddings, hybrid retrieval, reranking,
+citations, permission filtering.
+
+## RRF formula (for whiteboard)
+`score(d) = Σ 1 / (rank_i(d) + k)`, `k = 60` [citation:11].
+RRF ignores raw score magnitudes — it fuses **rank positions only**. This is
+why BM25 scores (unbounded) and vector scores (0–1) can be merged.
