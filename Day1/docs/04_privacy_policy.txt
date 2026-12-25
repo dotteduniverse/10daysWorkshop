@@ -1,0 +1,6 @@
+Privacy Policy
+We collect personal information such as name, email address, and shipping address to fulfill orders.
+We do not sell customer data to third parties.
+Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers.
+Customers may request deletion of their personal data by emailing privacy@example.com.
+Data retention for order records is 7 years to comply with tax regulations.

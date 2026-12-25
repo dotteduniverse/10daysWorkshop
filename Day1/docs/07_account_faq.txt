@@ -1,0 +1,9 @@
+Account FAQ
+Q: How do I reset my password?
+A: Click "Forgot password" on the login page and follow the email link.
+Q: Can I change my email address?
+A: Yes, go to Account Settings and update your email. A verification email will be sent.
+Q: How do I delete my account?
+A: Contact support@example.com. Account deletion is processed within 10 business days.
+Q: Do you support two-factor authentication?
+A: Yes, 2FA is available via authenticator app or SMS in Account Settings.

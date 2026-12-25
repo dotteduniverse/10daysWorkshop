@@ -4,3 +4,12 @@ langchain
 chromadb
 openai
 pypdf
+langchain-community
+langchain-openai
+chromadb
+pypdf
+python-dotenv
+pytest
+langchain-groq
+langchain-text-splitters
+pydantic-settings

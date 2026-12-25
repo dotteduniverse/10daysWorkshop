@@ -1,0 +1,9 @@
+Returns FAQ
+Q: Can I return an item without the original packaging?
+A: Yes, but a 15% restocking fee applies if the original packaging is missing.
+Q: How long do I have to return an item?
+A: 30 days from the delivery date.
+Q: Who pays for return shipping?
+A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping.
+Q: Can I exchange instead of return?
+A: Yes, exchanges are free within 30 days.

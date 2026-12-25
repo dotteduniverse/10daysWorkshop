@@ -1,0 +1,6 @@
+Security Policy
+All customer data is encrypted in transit using TLS 1.2 or higher.
+Data at rest is encrypted using AES-256.
+We perform annual third-party security audits and penetration tests.
+Access to production systems requires multi-factor authentication.
+Security incidents are reported to customers within 72 hours of confirmation.

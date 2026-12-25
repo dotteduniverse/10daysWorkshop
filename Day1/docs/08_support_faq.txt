@@ -1,0 +1,6 @@
+Support FAQ
+Support hours are Monday-Friday, 9 AM to 6 PM local time.
+Email support responses are sent within 24 business hours.
+Phone support is available at 1-800-555-0100 during support hours.
+Live chat is available on the website during support hours.
+For urgent security issues, email security@example.com and expect a response within 2 hours.
