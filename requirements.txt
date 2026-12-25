@@ -13,3 +13,5 @@ pytest
 langchain-groq
 langchain-text-splitters
 pydantic-settings
+rank-bm25
+sentence-transformers
