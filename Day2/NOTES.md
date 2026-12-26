@@ -68,3 +68,61 @@ citations, permission filtering.
 `score(d) = Σ 1 / (rank_i(d) + k)`, `k = 60` [citation:11].
 RRF ignores raw score magnitudes — it fuses **rank positions only**. This is
 why BM25 scores (unbounded) and vector scores (0–1) can be merged.
+
+>>> from rag import retrieve
+... for q in ['How long do I have to request a refund?','What encryption is used for data at rest?']:
+...     hits = retrieve(q, k=4)
+...     print('Q:', q)
+...     for score, c in hits:
+...         print(f'  {c['source']:28} chunk {c['chunk_id']:3}  score {score:.4f}')
+...         
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 2030.80it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rag] ingested 10 docs -> 10 chunks
+Q: How long do I have to request a refund?
+  01_refund_policy.txt         chunk   0  score 0.8468
+  05_returns_faq.txt           chunk   4  score 0.7508
+  10_terms_of_service.txt      chunk   9  score 0.6350
+  03_warranty_policy.txt       chunk   2  score 0.6342
+Q: What encryption is used for data at rest?
+  09_security_policy.txt       chunk   8  score 0.7598
+  04_privacy_policy.txt        chunk   3  score 0.6096
+  08_support_faq.txt           chunk   7  score 0.5235
+  10_terms_of_service.txt      chunk   9  score 0.4954
+
+**Day 2 - Hybrid retrieval results:**
+
+(.venv) PS D:\projects\AIML\10daysWorkshop\Day1> python -c "
+>> from rag import retrieve, get_index
+>> from retrieval import hybrid_retrieve
+>> queries = [
+>>   'How long do I have to request a refund?',
+>>   'What is the warranty period?',
+>>   'Who pays for return shipping?',
+>>   'How do I reset my password?',
+>>   'What encryption is used for data at rest?'
+>> ]
+>> get_index()
+>> for q in queries:
+>>     print('Q:', q)
+>>     print('  VECTOR:', [(c['source'], c['chunk_id']) for _, c in retrieve(q, k=4)])
+>>     print('  HYBRID:', [(c['source'], c['chunk_id']) for _, c in hybrid_retrieve(q, top_k=4)])
+>> "
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 2553.36it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rag] ingested 10 docs -> 10 chunks
+Q: How long do I have to request a refund?
+  VECTOR: [('01_refund_policy.txt', 0), ('05_returns_faq.txt', 4), ('10_terms_of_service.txt', 9), ('03_warranty_policy.txt', 2)]
+  HYBRID: [('05_returns_faq.txt', 4), ('01_refund_policy.txt', 0), ('10_terms_of_service.txt', 9), ('07_account_faq.txt', 6)]
+Q: What is the warranty period?
+  VECTOR: [('03_warranty_policy.txt', 2), ('01_refund_policy.txt', 0), ('05_returns_faq.txt', 4), ('10_terms_of_service.txt', 9)]
+  HYBRID: [('03_warranty_policy.txt', 2), ('10_terms_of_service.txt', 9), ('05_returns_faq.txt', 4), ('06_pricing_faq.txt', 5)]
+Q: Who pays for return shipping?
+  VECTOR: [('05_returns_faq.txt', 4), ('01_refund_policy.txt', 0), ('02_shipping_policy.txt', 1), ('06_pricing_faq.txt', 5)]
+  HYBRID: [('05_returns_faq.txt', 4), ('01_refund_policy.txt', 0), ('02_shipping_policy.txt', 1), ('06_pricing_faq.txt', 5)]
+Q: How do I reset my password?
+  VECTOR: [('07_account_faq.txt', 6), ('08_support_faq.txt', 7), ('09_security_policy.txt', 8), ('10_terms_of_service.txt', 9)]
+  HYBRID: [('07_account_faq.txt', 6), ('05_returns_faq.txt', 4), ('04_privacy_policy.txt', 3), ('06_pricing_faq.txt', 5)]
+Q: What encryption is used for data at rest?
+  VECTOR: [('09_security_policy.txt', 8), ('04_privacy_policy.txt', 3), ('08_support_faq.txt', 7), ('10_terms_of_service.txt', 9)]
+  HYBRID: [('09_security_policy.txt', 8), ('04_privacy_policy.txt', 3), ('08_support_faq.txt', 7), ('10_terms_of_service.txt', 9)]
