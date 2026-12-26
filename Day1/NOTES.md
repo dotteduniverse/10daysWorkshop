@@ -129,3 +129,82 @@ The key trade-offs are freshness versus cost, reranking latency versus precision
 | **Candidate pool** | Retrieve top 20 → rerank → top 5 | 4× ratio; within latency budget |
 
 **Measure before/after:** Run the same 10 queries through (a) vector-only, (b) hybrid RRF, (c) hybrid + rerank. Record top-5 precision and latency for each. Commit the comparison table to `Day2/NOTES.md`.
+
+**after day1 results**
+
+request: 
+
+{
+  "question": "What is the refund policy?",
+  "k": 4
+}
+
+response:
+
+{
+  "answer": "Refunds are available for items returned within 30 days of delivery. If the original packaging is missing, a 15 % restocking fee applies. For defective items we provide a prepaid return label; for non‑defective returns the customer pays the return shipping. Exchanges are free within the same 30‑day period. [2]",
+  "citations": [
+    {
+      "id": 0,
+      "source": "07_account_faq.txt",
+      "chunk_id": 6,
+      "score": 0.2983
+    },
+    {
+      "id": 1,
+      "source": "10_terms_of_service.txt",
+      "chunk_id": 9,
+      "score": 0.2894
+    },
+    {
+      "id": 2,
+      "source": "05_returns_faq.txt",
+      "chunk_id": 4,
+      "score": 0.2804
+    },
+    {
+      "id": 3,
+      "source": "04_privacy_policy.txt",
+      "chunk_id": 3,
+      "score": 0.2439
+    }
+  ],
+  "chunks_used": 4
+}
+
+
+**AFTER DAY 2 results:** 
+
+(.venv) PS D:\projects\AIML\10daysWorkshop\Day1> python -c "
+>> from rag import build_index, ask
+>> build_index()
+>> for q in [
+>>   'What is the refund policy?',
+>>   'What is the warranty period?',
+>>   'Who pays for return shipping?',
+>>   'How do I reset my password?',
+>>   'What encryption is used for data at rest?'
+>> ]:
+>>     r = ask(q, k=4)
+>>     print('Q:', q)
+>>     print('  answer:', r['answer'][:120])
+>>     print('  citations:', [(c['source'], c['chunk_id'], c['score']) for c in r['citations']])
+>> "
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 2700.06it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rag] ingested 10 docs -> 10 chunks
+Q: What is the refund policy?
+  answer: The refund policy is that customers may request a refund within 30 days of purchase. Refunds are issued to the original 
+  citations: [('01_refund_policy.txt', 0, 0.8078), ('05_returns_faq.txt', 4, 0.702), ('03_warranty_policy.txt', 2, 0.6259), ('06_pricing_faq.txt', 5, 0.6208)]
+Q: What is the warranty period?
+  answer: The warranty period is 12 months from the date of purchase. [0]
+  citations: [('03_warranty_policy.txt', 2, 0.7831), ('01_refund_policy.txt', 0, 0.6614), ('05_returns_faq.txt', 4, 0.6182), ('10_terms_of_service.txt', 9, 0.6)]
+Q: Who pays for return shipping?
+  answer: For defective items, the company provides a prepaid return label. For non‑defective returns, the customer pays the retur
+  citations: [('05_returns_faq.txt', 4, 0.7622), ('01_refund_policy.txt', 0, 0.6967), ('02_shipping_policy.txt', 1, 0.6742), ('06_pricing_faq.txt', 5, 0.6516)]
+Q: How do I reset my password?
+  answer: Click “Forgot password” on the login page and follow the email link. [0]
+  citations: [('07_account_faq.txt', 6, 0.6692), ('08_support_faq.txt', 7, 0.5391), ('09_security_policy.txt', 8, 0.4743), ('10_terms_of_service.txt', 9, 0.4355)]
+Q: What encryption is used for data at rest?
+  answer: Data at rest is encrypted using AES‑256. [0]
+  citations: [('09_security_policy.txt', 8, 0.7598), ('04_privacy_policy.txt', 3, 0.6096), ('08_support_faq.txt', 7, 0.5235), ('10_terms_of_service.txt', 9, 0.4954)]

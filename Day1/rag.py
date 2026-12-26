@@ -12,7 +12,7 @@ load_dotenv()
 
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 120
-EMBED_DIM = 256
+#EMBED_DIM = 256
 CHAT_MODEL = "openai/gpt-oss-20b"
 
 _client = None
@@ -27,7 +27,7 @@ def _get_client() -> Groq:
             raise RuntimeError("GROQ_API_KEY is not set. Add it to Day1/.env")
         _client = Groq(api_key=api_key)
     return _client
-
+'''
 
 def embed(text: str, dim: int = EMBED_DIM) -> np.ndarray:
     """Dependency-free hashing embedder. Deterministic, offline, no model download."""
@@ -37,6 +37,24 @@ def embed(text: str, dim: int = EMBED_DIM) -> np.ndarray:
         vec[h % dim] += 1.0
     norm = np.linalg.norm(vec)
     return vec / norm if norm > 0 else vec
+'''
+
+# Day1/rag.py — replace ONLY the embed() function and the _model singleton
+
+from sentence_transformers import SentenceTransformer
+
+_embed_model = None
+
+def _get_embed_model() -> SentenceTransformer:
+    global _embed_model
+    if _embed_model is None:
+        _embed_model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+    return _embed_model
+
+def embed(text: str) -> np.ndarray:
+    """bge-small-en-v1.5 embedding — 384-dim, normalized."""
+    vec = _get_embed_model().encode(text, normalize_embeddings=True)
+    return np.asarray(vec, dtype=np.float32)
 
 
 def load_documents(docs_dir: str = "./docs") -> List[dict]:
