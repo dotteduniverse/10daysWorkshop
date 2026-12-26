@@ -4,3 +4,4 @@ Refunds are issued to the original payment method within 5-7 business days.
 Digital products are non-refundable once downloaded.
 To request a refund, contact support@example.com with your order number.
 Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear.
+Refund reference code: REF-2024-0042.

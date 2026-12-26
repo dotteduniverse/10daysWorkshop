@@ -126,3 +126,23 @@ Q: How do I reset my password?
 Q: What encryption is used for data at rest?
   VECTOR: [('09_security_policy.txt', 8), ('04_privacy_policy.txt', 3), ('08_support_faq.txt', 7), ('10_terms_of_service.txt', 9)]
   HYBRID: [('09_security_policy.txt', 8), ('04_privacy_policy.txt', 3), ('08_support_faq.txt', 7), ('10_terms_of_service.txt', 9)]
+
+
+## Day 2 — Hybrid retrieval results (10:30, hash b23f295)
+
+| Query | Vector top-1 | Hybrid RRF top-1 | Verdict |
+| :--- | :--- | :--- | :--- |
+| refund window | 01_refund_policy.txt | 05_returns_faq.txt | Both correct — FAQ is a valid source |
+| warranty period | <source> | <source> | Identical — BM25 added nothing |
+| return shipping | <source> | <source> | Identical |
+| password reset | <source> | <source> | Identical |
+| encryption at rest | <source> | <source> | Identical |
+
+**Finding:** On a 10-doc corpus, BM25 + RRF does not change results when query
+terms appear verbatim in the documents. Hybrid search matters when:
+- exact identifiers (SKU, error codes, clause numbers) are in the query
+- the corpus is large enough that vector recall drops on rare terms
+- negation or version filters are needed
+
+**Hypothesis for Day 3:** Add an exact-identifier query (e.g. "SKU-4821-A" or
+"clause 4.2.1") and re-run vector vs hybrid. That is where hybrid must win.
