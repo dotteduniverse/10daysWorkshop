@@ -146,3 +146,40 @@ terms appear verbatim in the documents. Hybrid search matters when:
 
 **Hypothesis for Day 3:** Add an exact-identifier query (e.g. "SKU-4821-A" or
 "clause 4.2.1") and re-run vector vs hybrid. That is where hybrid must win.
+
+## Day 2 — Retrieval comparison (11:25)
+
+| Query | Vector top-1 | Hybrid top-1 | Hybrid+Rerank top-1 | Rerank ms |
+| :--- | :--- | :--- | :--- | :--- |
+| refund window | 01_refund_policy | 05_returns_faq | **01_refund_policy** | 215 |
+| warranty period | 03_warranty_policy | 03_warranty_policy | 03_warranty_policy | 204 |
+| return shipping | 05_returns_faq | 05_returns_faq | 05_returns_faq | 202 |
+| password reset | 07_account_faq | 07_account_faq | 07_account_faq | 214 |
+| encryption at rest | 09_security_policy | 09_security_policy | 09_security_policy | 212 |
+| REF-2024-0042 | 01_refund_policy | 01_refund_policy | 01_refund_policy | 203 |
+
+**Finding 1 — Reranker fixed the one query where hybrid regressed.**
+The refund query: vector got it right, RRF fusion flipped top-1 to
+`05_returns_faq.txt` (BM25 over-weighted the word "return"), and the
+cross-encoder put `01_refund_policy.txt` back at rank 1. That is the reranker
+doing exactly its job: it reads query and chunk together and corrects
+first-stage misranking.
+
+**Finding 2 — On the other 5 queries, nothing changed.** The corpus is
+10 documents; the first stage already has the right chunk at rank 1. Reranking
+has no room to improve when the candidate set is already correct. This is an
+honest result: reranking's value scales with corpus size and candidate-pool
+noise.
+
+**Finding 3 — Latency cost is ~200–215ms per query for 10 candidates on CPU.**
+That is at the top of the 100–400ms production budget. In production this
+would be offloaded to a managed reranker (Cohere/Voyage) or a GPU. On CPU it
+is acceptable for a prototype; it is not acceptable at 100 QPS without a
+cache or a faster model.
+
+**Finding 4 — The exact-ID query (`REF-2024-0042`) was retrieved by all three
+stages.** On this 10-doc corpus, the identifier appears verbatim in
+`01_refund_policy.txt`, and bge-small already matched it. Hybrid search's
+claimed advantage on exact identifiers did not show up here because the
+corpus is too small and the token is not rare enough. On a 50K-doc corpus
+with many codes, the BM25 path would carry the query.
