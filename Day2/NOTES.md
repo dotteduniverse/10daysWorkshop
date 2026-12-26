@@ -39,9 +39,9 @@ If the user is not allowed to see a chunk, the model never receives it.
 | Time | Task | Commit gate |
 | :--- | :--- | :--- |
 | 08:00–08:15 | `python -c "import rank_bm25, sentence_transformers; print('Day2 deps OK')"` | — |
-| 08:15–09:00 | Swap hashing embedder → `BAAI/bge-small-en-v1.5`. Run 5 queries. Record source+chunk_id+score. | **Commit #1 by 09:00** |
-| 09:00–10:00 | Add BM25 index + RRF fusion (`retrieval.py`). Same 5 queries. | **Commit #2 by 10:00** |
-| 10:00–11:00 | Add cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`). Same 5 queries. Record latency delta. | **Commit #3 by 11:00** |
+| 08:15–09:00 | Swap hashing embedder → `BAAI/bge-small-en-v1.5`. Run 5 queries. Record source+chunk_id+score. | - |
+| 09:00–10:00 | Add BM25 index + RRF fusion (`retrieval.py`). Same 5 queries. | - |
+| 10:00–11:00 | Add cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`). Same 5 queries. Record latency delta. | -  |
 | 11:00–12:00 | Comparison table: vector-only vs hybrid vs hybrid+rerank — top-5 precision + latency → this file. | Commit |
 | 12:00–13:00 | Break | — |
 | 13:00–14:00 | Depth: pure-vector failures, chunking by type, permission filtering → this file. | Commit |
