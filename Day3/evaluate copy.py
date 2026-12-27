@@ -4,14 +4,15 @@ import os
 import sys
 import time
 
-# Make Day1/rag.py importable regardless of working directory
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Day1"))
 
-from rag import ask
+
+
 
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "golden_dataset.json")
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "rag_outputs.json")
-
+import sys, os, json, time
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Day1"))
+from rag import ask, retrieve
 
 def main():
     with open(DATASET_PATH, encoding="utf-8") as f:
@@ -27,16 +28,18 @@ def main():
         try:
             r = ask(q, k=4)
             latency_ms = (time.perf_counter() - t0) * 1000
+            hits = retrieve(q, k=4)
+            r = ask(q, k=4)
             outputs.append({
                 "question": q,
                 "answer": r["answer"],
                 "citations": r["citations"],
+                "retrieved_contexts": [c["text"] for _, c in hits],
                 "chunks_used": r["chunks_used"],
-                "latency_ms": round(latency_ms, 1),
+                "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
                 "reference_answer": item.get("reference_answer"),
                 "expected_source": item.get("expected_source"),
-                "expected_chunk_id": item.get("expected_chunk_id"),
-            })
+                })
         except Exception as e:
             print(f"  ERROR: {e}")
             outputs.append({

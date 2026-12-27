@@ -28,11 +28,16 @@
         "score": 0.6342
       }
     ],
+    "retrieved_contexts": [
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware.",
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase."
+    ],
     "chunks_used": 4,
-    "latency_ms": 3054.8,
+    "latency_ms": 4071.3,
     "reference_answer": "Customers may request a refund within 30 days of purchase.",
-    "expected_source": "01_refund_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "01_refund_policy.txt"
   },
   {
     "question": "Are digital products refundable?",
@@ -63,11 +68,16 @@
         "score": 0.5916
       }
     ],
+    "retrieved_contexts": [
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase."
+    ],
     "chunks_used": 4,
-    "latency_ms": 461.4,
+    "latency_ms": 965.9,
     "reference_answer": "Digital products are non-refundable once downloaded.",
-    "expected_source": "01_refund_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "01_refund_policy.txt"
   },
   {
     "question": "How long does standard shipping take within the continental United States?",
@@ -98,11 +108,16 @@
         "score": 0.5678
       }
     ],
+    "retrieved_contexts": [
+      "Shipping Policy Standard shipping takes 5-7 business days within the continental United States. Express shipping takes 1-2 business days and costs an additional $15. International shipping is available to 40 countries and takes 10-15 business days. Orders placed before 2 PM local time ship the same business day. Shipping delays during peak season (November-December) may add 3-5 business days.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Pricing FAQ Q: Do you offer volume discounts? A: Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount. Q: Are prices shown in USD? A: Yes, all prices are in US dollars unless otherwise stated. Q: Do you price match competitors? A: We price match authorized retailers within 14 days of purchase. Q: Is tax included in the displayed price? A: No, sales tax is calculated at checkout based on the shipping address.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042."
+    ],
     "chunks_used": 4,
-    "latency_ms": 496.0,
+    "latency_ms": 1090.0,
     "reference_answer": "Standard shipping takes 5-7 business days within the continental United States.",
-    "expected_source": "02_shipping_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "02_shipping_policy.txt"
   },
   {
     "question": "How much does express shipping cost?",
@@ -133,11 +148,16 @@
         "score": 0.5626
       }
     ],
+    "retrieved_contexts": [
+      "Shipping Policy Standard shipping takes 5-7 business days within the continental United States. Express shipping takes 1-2 business days and costs an additional $15. International shipping is available to 40 countries and takes 10-15 business days. Orders placed before 2 PM local time ship the same business day. Shipping delays during peak season (November-December) may add 3-5 business days.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Pricing FAQ Q: Do you offer volume discounts? A: Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount. Q: Are prices shown in USD? A: Yes, all prices are in US dollars unless otherwise stated. Q: Do you price match competitors? A: We price match authorized retailers within 14 days of purchase. Q: Is tax included in the displayed price? A: No, sales tax is calculated at checkout based on the shipping address.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042."
+    ],
     "chunks_used": 4,
-    "latency_ms": 477.0,
+    "latency_ms": 1258.3,
     "reference_answer": "Express shipping costs an additional $15 and takes 1-2 business days.",
-    "expected_source": "02_shipping_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "02_shipping_policy.txt"
   },
   {
     "question": "What is the warranty period for hardware products?",
@@ -168,11 +188,16 @@
         "score": 0.5832
       }
     ],
+    "retrieved_contexts": [
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours."
+    ],
     "chunks_used": 4,
-    "latency_ms": 513.1,
+    "latency_ms": 1207.7,
     "reference_answer": "All hardware products carry a 12-month limited warranty from the date of purchase.",
-    "expected_source": "03_warranty_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "03_warranty_policy.txt"
   },
   {
     "question": "Does the warranty cover accidental damage?",
@@ -203,11 +228,16 @@
         "score": 0.5447
       }
     ],
+    "retrieved_contexts": [
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042."
+    ],
     "chunks_used": 4,
-    "latency_ms": 274.0,
+    "latency_ms": 13204.3,
     "reference_answer": "The warranty covers manufacturing defects but not accidental damage or water damage.",
-    "expected_source": "03_warranty_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "03_warranty_policy.txt"
   },
   {
     "question": "Do you sell customer data to third parties?",
@@ -238,11 +268,16 @@
         "score": 0.57
       }
     ],
+    "retrieved_contexts": [
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Security Policy All customer data is encrypted in transit using TLS 1.2 or higher. Data at rest is encrypted using AES-256. We perform annual third-party security audits and penetration tests. Access to production systems requires multi-factor authentication. Security incidents are reported to customers within 72 hours of confirmation.",
+      "Pricing FAQ Q: Do you offer volume discounts? A: Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount. Q: Are prices shown in USD? A: Yes, all prices are in US dollars unless otherwise stated. Q: Do you price match competitors? A: We price match authorized retailers within 14 days of purchase. Q: Is tax included in the displayed price? A: No, sales tax is calculated at checkout based on the shipping address.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days."
+    ],
     "chunks_used": 4,
-    "latency_ms": 537.3,
+    "latency_ms": 13191.2,
     "reference_answer": "We do not sell customer data to third parties.",
-    "expected_source": "04_privacy_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "04_privacy_policy.txt"
   },
   {
     "question": "How long are order records retained for tax compliance?",
@@ -273,11 +308,16 @@
         "score": 0.634
       }
     ],
+    "retrieved_contexts": [
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware.",
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase."
+    ],
     "chunks_used": 4,
-    "latency_ms": 583.7,
+    "latency_ms": 13007.8,
     "reference_answer": "Data retention for order records is 7 years to comply with tax regulations.",
-    "expected_source": "04_privacy_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "04_privacy_policy.txt"
   },
   {
     "question": "Can I return an item without the original packaging?",
@@ -308,11 +348,16 @@
         "score": 0.5413
       }
     ],
+    "retrieved_contexts": [
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase."
+    ],
     "chunks_used": 4,
-    "latency_ms": 560.2,
+    "latency_ms": 13281.0,
     "reference_answer": "Yes, but a 15% restocking fee applies if the original packaging is missing.",
-    "expected_source": "05_returns_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "05_returns_faq.txt"
   },
   {
     "question": "Who pays for return shipping?",
@@ -343,11 +388,16 @@
         "score": 0.6516
       }
     ],
+    "retrieved_contexts": [
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Shipping Policy Standard shipping takes 5-7 business days within the continental United States. Express shipping takes 1-2 business days and costs an additional $15. International shipping is available to 40 countries and takes 10-15 business days. Orders placed before 2 PM local time ship the same business day. Shipping delays during peak season (November-December) may add 3-5 business days.",
+      "Pricing FAQ Q: Do you offer volume discounts? A: Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount. Q: Are prices shown in USD? A: Yes, all prices are in US dollars unless otherwise stated. Q: Do you price match competitors? A: We price match authorized retailers within 14 days of purchase. Q: Is tax included in the displayed price? A: No, sales tax is calculated at checkout based on the shipping address."
+    ],
     "chunks_used": 4,
-    "latency_ms": 557.9,
+    "latency_ms": 13011.9,
     "reference_answer": "We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping.",
-    "expected_source": "05_returns_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "05_returns_faq.txt"
   },
   {
     "question": "Do you offer volume discounts?",
@@ -378,11 +428,16 @@
         "score": 0.5329
       }
     ],
+    "retrieved_contexts": [
+      "Pricing FAQ Q: Do you offer volume discounts? A: Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount. Q: Are prices shown in USD? A: Yes, all prices are in US dollars unless otherwise stated. Q: Do you price match competitors? A: We price match authorized retailers within 14 days of purchase. Q: Is tax included in the displayed price? A: No, sales tax is calculated at checkout based on the shipping address.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6654.7,
+    "latency_ms": 13256.7,
     "reference_answer": "Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount.",
-    "expected_source": "06_pricing_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "06_pricing_faq.txt"
   },
   {
     "question": "Do you price match competitors?",
@@ -413,11 +468,16 @@
         "score": 0.5738
       }
     ],
+    "retrieved_contexts": [
+      "Pricing FAQ Q: Do you offer volume discounts? A: Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount. Q: Are prices shown in USD? A: Yes, all prices are in US dollars unless otherwise stated. Q: Do you price match competitors? A: We price match authorized retailers within 14 days of purchase. Q: Is tax included in the displayed price? A: No, sales tax is calculated at checkout based on the shipping address.",
+      "Returns FAQ Q: Can I return an item without the original packaging? A: Yes, but a 15% restocking fee applies if the original packaging is missing. Q: How long do I have to return an item? A: 30 days from the delivery date. Q: Who pays for return shipping? A: We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping. Q: Can I exchange instead of return? A: Yes, exchanges are free within 30 days.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6437.8,
+    "latency_ms": 12985.0,
     "reference_answer": "We price match authorized retailers within 14 days of purchase.",
-    "expected_source": "06_pricing_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "06_pricing_faq.txt"
   },
   {
     "question": "How do I reset my password?",
@@ -448,11 +508,16 @@
         "score": 0.4355
       }
     ],
+    "retrieved_contexts": [
+      "Account FAQ Q: How do I reset my password? A: Click \"Forgot password\" on the login page and follow the email link. Q: Can I change my email address? A: Yes, go to Account Settings and update your email. A verification email will be sent. Q: How do I delete my account? A: Contact support@example.com. Account deletion is processed within 10 business days. Q: Do you support two-factor authentication? A: Yes, 2FA is available via authenticator app or SMS in Account Settings.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Security Policy All customer data is encrypted in transit using TLS 1.2 or higher. Data at rest is encrypted using AES-256. We perform annual third-party security audits and penetration tests. Access to production systems requires multi-factor authentication. Security incidents are reported to customers within 72 hours of confirmation.",
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6596.7,
+    "latency_ms": 13235.1,
     "reference_answer": "Click 'Forgot password' on the login page and follow the email link.",
-    "expected_source": "07_account_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "07_account_faq.txt"
   },
   {
     "question": "Do you support two-factor authentication?",
@@ -483,11 +548,16 @@
         "score": 0.5286
       }
     ],
+    "retrieved_contexts": [
+      "Account FAQ Q: How do I reset my password? A: Click \"Forgot password\" on the login page and follow the email link. Q: Can I change my email address? A: Yes, go to Account Settings and update your email. A verification email will be sent. Q: How do I delete my account? A: Contact support@example.com. Account deletion is processed within 10 business days. Q: Do you support two-factor authentication? A: Yes, 2FA is available via authenticator app or SMS in Account Settings.",
+      "Security Policy All customer data is encrypted in transit using TLS 1.2 or higher. Data at rest is encrypted using AES-256. We perform annual third-party security audits and penetration tests. Access to production systems requires multi-factor authentication. Security incidents are reported to customers within 72 hours of confirmation.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6490.4,
+    "latency_ms": 13210.3,
     "reference_answer": "Yes, 2FA is available via authenticator app or SMS in Account Settings.",
-    "expected_source": "07_account_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "07_account_faq.txt"
   },
   {
     "question": "What are the support hours?",
@@ -518,11 +588,16 @@
         "score": 0.5815
       }
     ],
+    "retrieved_contexts": [
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase.",
+      "Account FAQ Q: How do I reset my password? A: Click \"Forgot password\" on the login page and follow the email link. Q: Can I change my email address? A: Yes, go to Account Settings and update your email. A verification email will be sent. Q: How do I delete my account? A: Contact support@example.com. Account deletion is processed within 10 business days. Q: Do you support two-factor authentication? A: Yes, 2FA is available via authenticator app or SMS in Account Settings."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6451.1,
+    "latency_ms": 13025.7,
     "reference_answer": "Support hours are Monday-Friday, 9 AM to 6 PM local time.",
-    "expected_source": "08_support_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "08_support_faq.txt"
   },
   {
     "question": "How quickly are email support responses sent?",
@@ -553,11 +628,16 @@
         "score": 0.6022
       }
     ],
+    "retrieved_contexts": [
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Account FAQ Q: How do I reset my password? A: Click \"Forgot password\" on the login page and follow the email link. Q: Can I change my email address? A: Yes, go to Account Settings and update your email. A verification email will be sent. Q: How do I delete my account? A: Contact support@example.com. Account deletion is processed within 10 business days. Q: Do you support two-factor authentication? A: Yes, 2FA is available via authenticator app or SMS in Account Settings.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6564.5,
+    "latency_ms": 13049.8,
     "reference_answer": "Email support responses are sent within 24 business hours.",
-    "expected_source": "08_support_faq.txt",
-    "expected_chunk_id": null
+    "expected_source": "08_support_faq.txt"
   },
   {
     "question": "What encryption is used for data at rest?",
@@ -588,11 +668,16 @@
         "score": 0.4954
       }
     ],
+    "retrieved_contexts": [
+      "Security Policy All customer data is encrypted in transit using TLS 1.2 or higher. Data at rest is encrypted using AES-256. We perform annual third-party security audits and penetration tests. Access to production systems requires multi-factor authentication. Security incidents are reported to customers within 72 hours of confirmation.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6676.9,
+    "latency_ms": 12993.1,
     "reference_answer": "Data at rest is encrypted using AES-256.",
-    "expected_source": "09_security_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "09_security_policy.txt"
   },
   {
     "question": "Within how many hours are security incidents reported to customers?",
@@ -623,11 +708,16 @@
         "score": 0.5948
       }
     ],
+    "retrieved_contexts": [
+      "Security Policy All customer data is encrypted in transit using TLS 1.2 or higher. Data at rest is encrypted using AES-256. We perform annual third-party security audits and penetration tests. Access to production systems requires multi-factor authentication. Security incidents are reported to customers within 72 hours of confirmation.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Warranty Policy All hardware products carry a 12-month limited warranty from the date of purchase. The warranty covers manufacturing defects but not accidental damage or water damage. Warranty claims require proof of purchase and a description of the defect. Replacement units are shipped within 7 business days after the claim is approved. Extended warranty plans are available for purchase within 30 days of the original purchase.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6448.1,
+    "latency_ms": 13140.6,
     "reference_answer": "Security incidents are reported to customers within 72 hours of confirmation.",
-    "expected_source": "09_security_policy.txt",
-    "expected_chunk_id": null
+    "expected_source": "09_security_policy.txt"
   },
   {
     "question": "How old must users be to create an account?",
@@ -658,11 +748,16 @@
         "score": 0.5508
       }
     ],
+    "retrieved_contexts": [
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware.",
+      "Account FAQ Q: How do I reset my password? A: Click \"Forgot password\" on the login page and follow the email link. Q: Can I change my email address? A: Yes, go to Account Settings and update your email. A verification email will be sent. Q: How do I delete my account? A: Contact support@example.com. Account deletion is processed within 10 business days. Q: Do you support two-factor authentication? A: Yes, 2FA is available via authenticator app or SMS in Account Settings.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6526.1,
+    "latency_ms": 13164.1,
     "reference_answer": "Users must be at least 18 years old to create an account.",
-    "expected_source": "10_terms_of_service.txt",
-    "expected_chunk_id": null
+    "expected_source": "10_terms_of_service.txt"
   },
   {
     "question": "How much notice is given when the terms of service are updated?",
@@ -693,10 +788,15 @@
         "score": 0.6007
       }
     ],
+    "retrieved_contexts": [
+      "Terms of Service By using our website and services you agree to these terms. We reserve the right to update these terms at any time with 30 days notice. Users must be at least 18 years old to create an account. Abuse of the service, including automated scraping, is prohibited. Disputes are governed by the laws of the state of Delaware.",
+      "Support FAQ Support hours are Monday-Friday, 9 AM to 6 PM local time. Email support responses are sent within 24 business hours. Phone support is available at 1-800-555-0100 during support hours. Live chat is available on the website during support hours. For urgent security issues, email security@example.com and expect a response within 2 hours.",
+      "Refund Policy Customers may request a refund within 30 days of purchase. Refunds are issued to the original payment method within 5-7 business days. Digital products are non-refundable once downloaded. To request a refund, contact support@example.com with your order number. Refunds for orders paid by credit card are processed by the card issuer and may take one additional billing cycle to appear. Refund reference code: REF-2024-0042.",
+      "Privacy Policy We collect personal information such as name, email address, and shipping address to fulfill orders. We do not sell customer data to third parties. Payment information is processed by a PCI-DSS compliant payment processor and is not stored on our servers. Customers may request deletion of their personal data by emailing privacy@example.com. Data retention for order records is 7 years to comply with tax regulations."
+    ],
     "chunks_used": 4,
-    "latency_ms": 6552.0,
+    "latency_ms": 13104.9,
     "reference_answer": "We reserve the right to update these terms at any time with 30 days notice.",
-    "expected_source": "10_terms_of_service.txt",
-    "expected_chunk_id": null
+    "expected_source": "10_terms_of_service.txt"
   }
 ]
