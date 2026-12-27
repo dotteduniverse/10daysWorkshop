@@ -17,3 +17,5 @@ rank-bm25
 sentence-transformers
 ragas
 langchain-groq
+langsmith
+langchain

@@ -2,7 +2,14 @@
 import json
 import os
 import sys
+import numpy as np
+from dotenv import load_dotenv
+from groq import Groq
 
+load_dotenv()
+from langchain_core.tracers import LangChainTracer
+
+tracer = LangChainTracer(project_name="day3-ragas-eval")
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Day1"))
 
 from datasets import Dataset
@@ -52,6 +59,7 @@ def main():
         metrics=[faithfulness, answer_relevancy, context_recall, context_precision],
         llm=evaluator_llm,
         embeddings=evaluator_embeddings,
+        callbacks=[tracer],
     )
     print(result)
     result.to_pandas().to_csv(os.path.join(BASE, "ragas_scores.csv"), index=False)

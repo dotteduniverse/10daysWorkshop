@@ -5,9 +5,6 @@ import sys
 import time
 
 
-
-
-
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "golden_dataset.json")
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "rag_outputs.json")
 import sys, os, json, time
