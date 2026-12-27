@@ -1,0 +1,8 @@
+[
+  {
+    "question": "How long do I have to request a refund?",
+    "reference_answer": "Customers may request a refund within 30 days of purchase.",
+    "expected_source": "01_refund_policy.txt",
+    "expected_chunk_id": 0
+  }
+]

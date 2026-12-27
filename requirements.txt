@@ -15,3 +15,5 @@ langchain-text-splitters
 pydantic-settings
 rank-bm25
 sentence-transformers
+ragas
+langchain-groq

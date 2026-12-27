@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How long do I have to request a refund?",
+    "reference_answer": "Customers may request a refund within 30 days of purchase.",
+    "expected_source": "01_refund_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Are digital products refundable?",
+    "reference_answer": "Digital products are non-refundable once downloaded.",
+    "expected_source": "01_refund_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How long does standard shipping take within the continental United States?",
+    "reference_answer": "Standard shipping takes 5-7 business days within the continental United States.",
+    "expected_source": "02_shipping_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How much does express shipping cost?",
+    "reference_answer": "Express shipping costs an additional $15 and takes 1-2 business days.",
+    "expected_source": "02_shipping_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "What is the warranty period for hardware products?",
+    "reference_answer": "All hardware products carry a 12-month limited warranty from the date of purchase.",
+    "expected_source": "03_warranty_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Does the warranty cover accidental damage?",
+    "reference_answer": "The warranty covers manufacturing defects but not accidental damage or water damage.",
+    "expected_source": "03_warranty_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Do you sell customer data to third parties?",
+    "reference_answer": "We do not sell customer data to third parties.",
+    "expected_source": "04_privacy_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How long are order records retained for tax compliance?",
+    "reference_answer": "Data retention for order records is 7 years to comply with tax regulations.",
+    "expected_source": "04_privacy_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Can I return an item without the original packaging?",
+    "reference_answer": "Yes, but a 15% restocking fee applies if the original packaging is missing.",
+    "expected_source": "05_returns_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Who pays for return shipping?",
+    "reference_answer": "We provide a prepaid return label for defective items. For non-defective returns, the customer pays return shipping.",
+    "expected_source": "05_returns_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Do you offer volume discounts?",
+    "reference_answer": "Yes, orders of 50 units or more receive a 10% discount. Orders of 500 units or more receive a 20% discount.",
+    "expected_source": "06_pricing_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Do you price match competitors?",
+    "reference_answer": "We price match authorized retailers within 14 days of purchase.",
+    "expected_source": "06_pricing_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How do I reset my password?",
+    "reference_answer": "Click 'Forgot password' on the login page and follow the email link.",
+    "expected_source": "07_account_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Do you support two-factor authentication?",
+    "reference_answer": "Yes, 2FA is available via authenticator app or SMS in Account Settings.",
+    "expected_source": "07_account_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "What are the support hours?",
+    "reference_answer": "Support hours are Monday-Friday, 9 AM to 6 PM local time.",
+    "expected_source": "08_support_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How quickly are email support responses sent?",
+    "reference_answer": "Email support responses are sent within 24 business hours.",
+    "expected_source": "08_support_faq.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "What encryption is used for data at rest?",
+    "reference_answer": "Data at rest is encrypted using AES-256.",
+    "expected_source": "09_security_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "Within how many hours are security incidents reported to customers?",
+    "reference_answer": "Security incidents are reported to customers within 72 hours of confirmation.",
+    "expected_source": "09_security_policy.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How old must users be to create an account?",
+    "reference_answer": "Users must be at least 18 years old to create an account.",
+    "expected_source": "10_terms_of_service.txt",
+    "expected_chunk_id": null
+  },
+  {
+    "question": "How much notice is given when the terms of service are updated?",
+    "reference_answer": "We reserve the right to update these terms at any time with 30 days notice.",
+    "expected_source": "10_terms_of_service.txt",
+    "expected_chunk_id": null
+  }
+]
