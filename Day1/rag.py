@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 from groq import Groq
 
 load_dotenv()
-
+DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 120
 #EMBED_DIM = 256
@@ -18,6 +18,15 @@ CHAT_MODEL = "openai/gpt-oss-20b"
 _client = None
 _chunks: List[dict] = []
 
+import json, time, os
+from datetime import datetime, timezone
+
+LOG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Day4", "logs.jsonl")
+
+def log_call(record: dict):
+    os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 def _get_client() -> Groq:
     global _client
@@ -57,7 +66,7 @@ def embed(text: str) -> np.ndarray:
     return np.asarray(vec, dtype=np.float32)
 
 
-def load_documents(docs_dir: str = "./docs") -> List[dict]:
+def load_documents(docs_dir: str = DOCS_DIR) -> List[dict]:
     docs = []
     for path in sorted(glob.glob(os.path.join(docs_dir, "*.txt"))):
         with open(path, encoding="utf-8") as f:
@@ -81,7 +90,7 @@ def split_documents(docs: List[dict]) -> List[dict]:
     return chunks
 
 
-def build_index(docs_dir: str = "./docs") -> List[dict]:
+def build_index(docs_dir: str = DOCS_DIR) -> List[dict]:
     global _chunks
     docs = load_documents(docs_dir)
     if not docs:
@@ -120,6 +129,7 @@ def generate(question: str, hits: List[Tuple[float, dict]]) -> dict:
         messages=[{"role": "user", "content": prompt}],
         temperature=0,
     )
+    usage = getattr(resp, "usage", None)
     citations = [
         {
             "id": i,
@@ -133,11 +143,36 @@ def generate(question: str, hits: List[Tuple[float, dict]]) -> dict:
         "answer": resp.choices[0].message.content,
         "citations": citations,
         "chunks_used": len(hits),
+        "prompt_tokens": usage.prompt_tokens if usage else None,
+        "completion_tokens": usage.completion_tokens if usage else None,
     }
 
-
+'''
 def ask(question: str, k: int = 4) -> dict:
     hits = retrieve(question, k=k)
     if not hits:
         return {"answer": "No documents ingested.", "citations": [], "chunks_used": 0}
     return generate(question, hits)
+    '''
+def ask(question: str, k: int = 4) -> dict:
+    t0 = time.perf_counter()
+    chunks = retrieve(question, k=k)
+    if not chunks:
+        result = {"answer": "No documents ingested.", "citations": [], "chunks_used": 0}
+    else:
+        result = generate(question, chunks)
+    latency_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+    log_call({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "question": question,
+        "model": CHAT_MODEL,
+        "prompt_tokens": result.get("prompt_tokens"),
+        "completion_tokens": result.get("completion_tokens"),
+        "latency_ms": latency_ms,
+        "retrieved_chunk_ids": [c["chunk_id"] for _, c in chunks],
+        "citation_count": len(result.get("citations", [])),
+        "answer_length": len(result.get("answer", "")),
+        "chunks_used": result.get("chunks_used", 0),
+    })
+    return result
