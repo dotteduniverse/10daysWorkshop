@@ -20,3 +20,4 @@ langchain-groq
 langsmith
 langchain
 streamlit
+langgraph
