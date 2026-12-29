@@ -221,6 +221,10 @@ class GroqLLM:
         from langchain_core.messages import HumanMessage, SystemMessage
 
         self._llm = ChatGroq(model=model, temperature=0, max_retries=0)
+        self._llm_with_tools = self._llm.bind_tools(
+            [{"type": "function", "function": t} for t in TOOLS_SPEC],
+            tool_choice="auto",
+        )
         self._SystemMessage = SystemMessage
         self._HumanMessage = HumanMessage
         self._model = model
@@ -232,7 +236,14 @@ class GroqLLM:
                 lc_msgs.append(self._SystemMessage(content=m["content"]))
             else:
                 lc_msgs.append(self._HumanMessage(content=m["content"]))
-        msg = self._llm.invoke(lc_msgs)
+        #msg = self._llm.invoke(lc_msgs)
+        msg = self._llm_with_tools.invoke(lc_msgs) 
+        if getattr(msg, "tool_calls", None):
+            tc = msg.tool_calls[0]
+            return LLMResponse(
+                thought="(live)",
+                tool_call=ToolCall(name=tc["name"], args=tc.get("args", {})),
+            )
         content = msg.content if isinstance(msg.content, str) else str(msg.content)
         # Minimal parsing: expect the model to answer directly in this live smoke test.
         return LLMResponse(thought="(live)", final_answer=content.strip())
