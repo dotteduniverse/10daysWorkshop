@@ -1,0 +1,8 @@
+{"timestamp": "2026-12-29T19:14:51.617387+00:00", "trace_id": "65f04c4e9c07", "event": "crew_start", "config": {"max_iter": 3, "max_rpm": 10, "max_retry_limit": 1, "log_path": "D:\\projects\\AIML\\10daysWorkshop\\Day5B\\crew_prod_logs.jsonl"}}
+{"timestamp": "2026-12-29T19:14:51.782071+00:00", "trace_id": "65f04c4e9c07", "event": "llm_call", "agent": "researcher", "call_number": 1, "task": "Return the refund window as JSON matching RefundPolicy.", "messages_len": 2}
+{"timestamp": "2026-12-29T19:14:51.782320+00:00", "trace_id": "65f04c4e9c07", "event": "llm_result", "agent": "researcher", "call_number": 1, "latency_ms": 0.0, "output_length": 39}
+{"timestamp": "2026-12-29T19:14:51.815431+00:00", "trace_id": "65f04c4e9c07", "event": "llm_call", "agent": "researcher", "call_number": 2, "task": "Return the refund window as JSON matching RefundPolicy.", "messages_len": 2}
+{"timestamp": "2026-12-29T19:14:51.815893+00:00", "trace_id": "65f04c4e9c07", "event": "llm_result", "agent": "researcher", "call_number": 2, "latency_ms": 0.0, "output_length": 41}
+{"timestamp": "2026-12-29T19:14:56.862040+00:00", "trace_id": "65f04c4e9c07", "event": "llm_call", "agent": "writer", "call_number": 1, "task": "Write one sentence answering: what is the refund window?", "messages_len": 2}
+{"timestamp": "2026-12-29T19:14:56.862294+00:00", "trace_id": "65f04c4e9c07", "event": "llm_result", "agent": "writer", "call_number": 1, "latency_ms": 0.0, "output_length": 29}
+{"timestamp": "2026-12-29T19:15:09.560365+00:00", "trace_id": "65f04c4e9c07", "event": "crew_done", "latency_ms": 17942.97, "researcher_calls": 2, "writer_calls": 1, "raw_length": 29}

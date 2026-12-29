@@ -21,3 +21,4 @@ langsmith
 langchain
 streamlit
 langgraph
+crewai
