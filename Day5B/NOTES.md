@@ -160,3 +160,111 @@ Advantages	Simpler to debug, fewer moving parts, lower token cost	Modular, speci
 Disadvantages	Tool-choice accuracy degrades as tool count grows	Orchestration complexity, harder tracing, compounding error
 Failure mode	Wrong tool / runaway loop	Manager loop, mis-delegation, token blowup
 The compounding-error point (say this in interviews): if each step is 95% reliable, a 15-step trajectory is roughly 0.95¹⁵ ≈ 46% reliable. Multi-agent multiplies steps and adds an orchestration layer that can itself fail. Single-agent is the default; multi-agent needs a concrete reason — domain span, permission isolation, or independent scaling. Not "it sounds more advanced."
+
+---
+
+# Day 5b — Part B: Hierarchical Crew & Framework Comparison
+
+> Part B covers: hierarchical process, the manager agent, the measured manager-persona A/B finding, provider/routing quirks, and the three-framework comparison.
+
+---
+
+## 1. What changes in hierarchical mode
+
+| | Sequential (Part A) | Hierarchical (Part B) |
+| :--- | :--- | :--- |
+| `agent=` on Task | **Required** — you assign each task | **Omitted** — the manager assigns |
+| Crew requirement | none extra | **`manager_llm` or `manager_agent` must be set** |
+| Who owns the path | your task list | the manager agent |
+
+The manager is a CrewAI agent with built-in internal tools (`Delegate work to coworker`, `Ask question to coworker`). At kickoff it reads the task list and the workers' role/goal/backstory, emits delegation tool calls, receives worker outputs as observations, decides next steps, and validates.
+
+**Consequence to state in an interview:** the manager is itself a ReAct loop. It needs the same guardrails as any agent — `max_iter` on the manager, `allow_delegation=False` on workers (prevents delegation trees), and observability on every delegation.
+
+---
+
+## 2. The measured finding — manager persona is the control surface
+
+Same crew, same tasks, one variable changed:
+
+| Manager setup | `researcher_calls` | `writer_calls` | What the manager did |
+| :--- | :--- | :--- | :--- |
+| `manager_llm=` only (CrewAI auto-creates a generic "Crew Manager") | 1 | **0** | delegated research, then wrote the answer itself |
+| `manager_agent=` with explicit persona ("never write user-facing answers yourself") + `allow_delegation=True` | 1 | **1** | delegated both tasks correctly |
+
+**Why it happened:** with `manager_llm=`, CrewAI creates a manager internally with a generic default persona — nothing tells it to delegate the writing rather than do it itself. With `manager_agent=`, the persona explicitly forbids writing final answers and sets `allow_delegation=True` (required for a manager to delegate). 
+
+**Interview statement:** *"In hierarchical CrewAI the manager's persona is not decoration — it is the control surface. The default auto-manager absorbed the second task; an explicit 'never write final answers' manager persona delegated it. You hand control to the manager, so you must design the manager."*
+
+**Note:** in `Process.hierarchical` the task list is still walked in order — what the manager controls is *who executes each task*, not the task order. `_run_hierarchical_process()` calls `_execute_tasks(self.tasks)`. The nondeterminism is in delegation, not sequencing.
+
+---
+
+## 3. Provider / routing quirks hit (and fixes)
+
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| `Unable to initialize LLM with model 'groq/llama-3.3-70b-versatile' ... LiteLLM fallback package is not installed` | Groq is not a CrewAI native provider; `groq/` is a LiteLLM route. LiteLLM is quarantined — avoid installing it | Use the OpenAI-compatible path: `LLM(model=..., custom_openai=True, base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])` |
+| `The model llama-3.3-70b-versatile does not exist` (404) | Groq retired it for free/developer tiers (enterprise-only now) | Use a free-tier model: `openai/gpt-oss-120b` or `qwen/qwen3.6-27b` |
+| `Model gpt-oss-120b not found ... pass the full model_id including any prefixes` | Groq needs the full ID `openai/gpt-oss-120b` | Include the prefix |
+| Same 404 after adding the prefix | With `custom_openai=True` CrewAI **strips one leading `openai/`** before sending | Double it: `model="openai/openai/gpt-oss-120b"` → Groq receives `openai/gpt-oss-120b` |
+| `400 tool_use_failed: Tool choice is none, but model called a tool` (Day 5a live test) | `gpt-oss-20b` emits tool calls even when tools are not declared; Groq rejects | Declare tools with `tool_choice="none"`, or switch model. Live smoke test parked |
+
+**General lesson:** "free tier" model availability changes without notice — a model can be listed in docs and still 404 on a free key. Always confirm with one call before building a run around it.
+
+---
+
+## 4. Three-framework comparison (summary; full table in `framework_comparison.md`)
+
+| | Hand-rolled ReAct | LangGraph | CrewAI |
+| :--- | :--- | :--- | :--- |
+| Abstraction | none | control-flow graph | roles + tasks + process |
+| Who owns path | you | you (edges) | framework (seq) / manager (hier) |
+| Determinism | high | high | high (seq), **low (hier)** |
+| Checkpoint / resume | none natively | native | none natively |
+| Structured output | manual | manual | `output_pydantic` / `output_json` |
+| Measured overhead | none | none (mocked) | **~18 s (seq, 3 stub calls); 10–15 s (hier)** |
+| Best for | linear single-agent, whiteboard | branching, approval gates, audit-heavy | role-based prototypes, clear handoffs |
+
+**One-liner:** *"LangGraph is a control-flow abstraction — you own every edge. CrewAI is a role-and-task abstraction — you describe roles and the framework or a manager owns the path. I built all three so I can defend either choice."*
+
+---
+
+## 5. Single-agent vs multi-agent — decision rule
+
+**Single-agent is the default. Multi-agent needs a concrete reason:**
+
+1. **Domain span** — genuinely different domains, separate tool sets and prompts.
+2. **Permission isolation** — an elevated-credential step must not sit in the same context as read-only reasoning.
+3. **Independent scaling / failure isolation.**
+
+**Not a reason:** "it sounds more advanced."
+
+**Compounding error (say this):** if each step is 95% reliable, a 15-step trajectory is 0.95¹⁵ ≈ 46% reliable. Multi-agent multiplies steps *and* adds an orchestration layer that can itself fail.
+
+**If you do go multi-agent:** step cap on the manager, `allow_delegation=False` on workers, idempotency on every write, pre/post audit logging, explicit manager persona.
+
+---
+
+## 6. Failure modes hit in Part B (and fixes)
+
+| Failure | Root cause | Fix |
+| :--- | :--- | :--- |
+| `Unable to initialize LLM ... LiteLLM fallback not installed` | non-native provider prefix | `custom_openai=True` + Groq `base_url` |
+| 404 model not found (retired) | Groq retired 70b for free tier | `openai/gpt-oss-120b` |
+| 404 model not found (prefix) | bare model ID | add `openai/` prefix |
+| 404 again after prefix | CrewAI strips one `openai/` with `custom_openai=True` | `openai/openai/gpt-oss-120b` |
+| `writer_calls: 0`, manager wrote the answer | auto-created manager has generic persona | `manager_agent=` with explicit "never write final answers" persona + `allow_delegation=True` |
+
+---
+
+## 7. Owed after Day 5b
+
+| Item | Status |
+| :--- | :--- |
+| `Day5B/README.md` | Owed |
+| `Day5B/interviewQA.md` Part B scripts | Owed (next file) |
+| Day 5a revisit: LangGraph re-learn pass (theory → concept → simple → complex → prod) | Owed |
+| Day 5a revisit: `agent_live.py` — Groq `tool_use_failed` workaround | Owed |
+| `Day5/README.md` — regenerate | Owed |
+| Day 6 — AWS Bedrock AgentCore | Next day |
