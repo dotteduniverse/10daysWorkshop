@@ -14,3 +14,4 @@
 | Day 10 | Consolidation + Mock Interview | Polish the GitHub repo: architecture diagram, README with trade-offs, evaluation results, latency/cost numbers. Write a one-page architecture decision record for the system. | Review the question bank (1,000 questions) focusing on sections: RAG (120 questions), Agents (110), Security (90), Cost Optimization (80), Whiteboard/System Design (60). | Run a 60-minute mock interview with a peer or record yourself answering 5 scenario questions. Focus on the judgment calls, not definitions. The best candidates are not the ones who recite RAG—they are the ones who can reason through what happens when the model is confidently wrong. |
 .
 .
+.
