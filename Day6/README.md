@@ -30,6 +30,7 @@ cd D:\projects\AIML\10daysWorkshop
 .\.venv\Scripts\Activate.ps1
 python .\Day6\lab_agentcore_local.py
 python .\Day6\lab_agentcore_local.py --break-policy
+---
 
 No AWS account, no network, no API keys, no Groq quota. The --break-policy
 flag deliberately allows alice → lookup to prove that Policy actually blocks
